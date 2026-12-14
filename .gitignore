@@ -4,6 +4,7 @@ dados/
 *.xlsm
 *.xls
 *.docx
+!skills/**/modelo/*.docx
 *.doc
 *.pdf
 *.msg
