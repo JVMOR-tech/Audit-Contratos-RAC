@@ -6,6 +6,8 @@
 ## Contexto
 - Instrumento: **Termo de Credenciamento (TCR)** com clínicas, hospitais e profissionais que atendem
   os beneficiários do Sistema Integrado de Saúde (SIS).
+- **Nem todo TCR é de saúde:** dos 367 TCRs publicados (dez/2026), 3 são credenciamentos de companhias
+  aéreas para passagens. Identificar credenciamentos do SIS pelo **objeto** (API de dados abertos), não pela sigla.
 - Muitos TCRs ainda são regidos pela **Lei 8.666/1993** (assinados até 2022); os novos, pela 14.133/2021.
 - Na amostra de NS (R6–R8), um único **processo de pagamento** costuma reunir várias NS e vários
   credenciados (ex.: 14 NS em 9 processos na amostra do RAC 2026).
