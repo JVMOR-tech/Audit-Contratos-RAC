@@ -9,7 +9,7 @@ description: Gera o consolidado de papéis de trabalho individuais (Word) de um 
 **Etapa do processo:** 7 (PT individual) e 8 (entrega) — ver [mapa do processo](../../docs/01-mapa-do-processo.md)  
 **Riscos:** todos (R1–R5 por contrato, R6–R8 por nota de sistema)  
 **Execução:** Python (regras fixas de leitura e montagem de documento; custo zero por execução). Um prompt de IA conduz a conversa e roda o script — ver [`prompt.md`](prompt.md).  
-**Versão:** 0.2
+**Versão:** 0.3
 
 ## Objetivo
 Evitar montar à mão um PT por amostra. A skill lê a E450, filtra as amostras do
@@ -59,6 +59,8 @@ Campos não preenchidos aparecem como **[A PREENCHER]**, destacados em amarelo.
 - **Fundamentação legal (camada 1, fallback pela data):** se a API não achar o contrato ou não tiver o campo:
   ano ≤ 2020 → Lei 8.666/1993; ano ≥ 2024 → Lei 14.133/2021; 2021–2023 → "conferir".
   Sem número → "14.133/2021 (presumida – conferir)".
+- **Formato do campo:** sempre a forma padrão `Lei nº 14.133/2021` ou `Lei nº 8.666/1993` (texto da API é
+  normalizado; Lei 10.520/2002 é tratada como 8.666).
 - Processo principal de amostras CT: o da E450 prevalece; divergência com a API vira pendência.
 - **Pendências** registradas: objeto resumido; processo principal (amostras NS); fundamentação a conferir;
   teste `NA` sem justificativa; teste `X` sem ocorrência; risco sem resultado do substantivo.

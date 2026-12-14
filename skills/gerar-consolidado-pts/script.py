@@ -247,12 +247,26 @@ def fundamentacao_por_data(numero: str) -> tuple[str, bool]:
     """Camada 1: deduz a lei pelo ano do instrumento. Retorna (texto, precisa_conferir)."""
     ano = ano_do_instrumento(numero)
     if ano is None:
-        return "Lei 14.133/2021 (presumida – conferir)", True
+        return LEI_14133, True
     if ano < ANO_INICIO_14133:
-        return "Lei 8.666/1993", False
+        return LEI_8666, False
     if ano > ANO_FIM_8666:
-        return "Lei 14.133/2021", False
-    return "Lei 14.133/2021 ou Lei 8.666/1993 (instrumento de período de transição – conferir)", True
+        return LEI_14133, False
+    return LEI_14133, True   # período de transição (2021–2023): presumida, conferir
+
+
+LEI_14133 = "Lei nº 14.133/2021"
+LEI_8666 = "Lei nº 8.666/1993"
+
+
+def normalizar_fundamentacao(txt: str) -> str | None:
+    """Reduz o texto livre da API à forma padrão do PT ('Lei nº 14.133/2021' ou 'Lei nº 8.666/1993')."""
+    n = re.sub(r"[^0-9]", "", txt or "")
+    if "14133" in n:
+        return LEI_14133
+    if "8666" in n or "10520" in n:   # pregão da Lei 10.520/2002 era regido subsidiariamente pela 8.666
+        return LEI_8666
+    return None
 
 
 def titulos_de_ocorrencias(obs: str) -> tuple[list[str], list[str]]:
@@ -433,8 +447,9 @@ def montar(args) -> int:
         if not proc_principal:
             pend.append(f"{rot}: informar o processo principal da contratação ({instrumento}).")
 
-        if api and api.get("fundamentacao_legal") and len(api["fundamentacao_legal"]) > 3:
-            fund, conferir = api["fundamentacao_legal"], False
+        fund_api = normalizar_fundamentacao((api or {}).get("fundamentacao_legal", ""))
+        if fund_api:
+            fund, conferir = fund_api, False
         else:
             # Camada 1: dedução pela data do instrumento
             fund, conferir = fundamentacao_por_data(instrumento)
