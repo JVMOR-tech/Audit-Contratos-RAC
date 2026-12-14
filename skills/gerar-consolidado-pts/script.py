@@ -4,8 +4,8 @@ Gera o CONSOLIDADO de papéis de trabalho (PT) individuais de um auditor,
 a partir da planilha E450.1.A e do modelo Word de PT.
 
 Uso:
-    python script.py --e450 "E450.xlsm" --auditor "João Vitor" --modo previo
-    python script.py --e450 "E450.xlsm" --auditor "João Vitor" --modo final
+    python script.py --e450 "E450.xlsm" --auditor "Fulano" --modo previo
+    python script.py --e450 "E450.xlsm" --auditor "Fulano" --modo final
 
 Modos:
     previo  -> cabeçalho preenchido + quadro de testes em branco (checklist)

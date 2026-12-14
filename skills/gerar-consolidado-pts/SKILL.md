@@ -19,7 +19,7 @@ da COAUDCON, mais uma lista de pendências.
 ## Entradas
 | Entrada | Fonte | Como obter |
 |---|---|---|
-| Nome do auditor | usuário | perguntar; aceita nome parcial ("joao" encontra "João Vitor") |
+| Nome do auditor | usuário | perguntar; aceita nome parcial ("joao" encontra "Fulano") |
 | Planilha E450.1.A (.xlsm/.xlsx) | distribuição do coordenador | arquivo local (não versionar) |
 | Modo: `previo` ou `final` | usuário | prévio = antes da análise; final = após preencher a E450 |
 | Exercício (ano) | usuário | padrão: ano corrente |
@@ -68,7 +68,7 @@ Campos não preenchidos aparecem como **[A PREENCHER]**, destacados em amarelo.
 ## Como executar
 ```bash
 pip install -r requirements.txt
-python script.py --e450 "caminho/E450.xlsm" --auditor "João Vitor" --modo previo --ano 2026 \
+python script.py --e450 "caminho/E450.xlsm" --auditor "Fulano" --modo previo --ano 2026 \
   --nome-completo "Nome Completo" --saida "pasta/de/saida"   # acrescente --sem-api para não consultar a API
 ```
 Teste sem dados reais:
