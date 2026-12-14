@@ -19,7 +19,9 @@ Dependência: openpyxl
 from __future__ import annotations
 
 import argparse
+import html
 import json
+import mimetypes
 import re
 import sys
 import unicodedata
@@ -105,12 +107,17 @@ Processos/Documentos sigilosos (pedido de acesso integral):
 Informo que a natureza dos sigilos é: {cfg['natureza_sigilo']}.
 
 Atenciosamente,
-
-{a.nome_completo}
-Senado Federal | AUDIT | COAUDCON
-Contato: {a.email_envio}
 """
     return assunto, corpo
+
+
+def assinatura_padrao(a) -> list[str]:
+    return [f"<b>{html.escape(a.nome_completo)}</b>", "Senado Federal | AUDIT | COAUDCON",
+            f"Contato: {html.escape(a.email_envio)}"]
+
+
+def sem_tags(s: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", s))
 
 
 def main(argv=None) -> int:
@@ -136,9 +143,12 @@ def main(argv=None) -> int:
         print(f"Nenhuma amostra para '{a.auditor}'. Auditores na planilha: {', '.join(nomes)}", file=sys.stderr)
         return 2
 
+    chave = next((k for k in cfg.get("auditores", {}) if norm(k) in norm(a.auditor) or norm(a.auditor) in norm(k)), None)
+    perfil = cfg["auditores"][chave] if chave else {}
+    if isinstance(perfil, str):          # formato simples: só o email
+        perfil = {"email": perfil}
     if not a.email_envio:
-        chave = next((k for k in cfg.get("auditores", {}) if norm(k) in norm(a.auditor) or norm(a.auditor) in norm(k)), None)
-        a.email_envio = cfg["auditores"][chave] if chave else ""
+        a.email_envio = perfil.get("email", "")
         if a.email_envio:
             print(f"ATENÇÃO: usando email padrão {a.email_envio}. Confirme com o auditor.")
         else:
@@ -161,7 +171,22 @@ def main(argv=None) -> int:
     if cfg.get("copia"):
         msg["Cc"] = ", ".join(cfg["copia"])
     msg["X-Unsent"] = "1"   # Outlook abre como rascunho editável
-    msg.set_content(corpo)
+
+    assin = perfil.get("assinatura") or assinatura_padrao(a)
+    logo = Path(perfil["logo"]) if perfil.get("logo") else None
+    if logo and not logo.exists():
+        print(f"Aviso: logo não encontrada em {logo}; assinatura sem imagem.", file=sys.stderr)
+        logo = None
+    texto = corpo + "\n" + "\n".join(sem_tags(l) for l in assin) + "\n"
+    msg.set_content(texto)
+    paragrafos = "".join(f"<p>{html.escape(p).replace(chr(10), '<br>')}</p>" for p in corpo.strip().split("\n\n"))
+    html_assin = "<br>".join(assin) + ('<br><img src="cid:logo" alt="Auditoria">' if logo else "")
+    msg.add_alternative(
+        f'<html><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">{paragrafos}'
+        f'<p style="font-size:10pt">{html_assin}</p></body></html>', subtype="html")
+    if logo:
+        tipo = (mimetypes.guess_type(logo.name)[0] or "image/png").split("/")
+        msg.get_payload()[1].add_related(logo.read_bytes(), tipo[0], tipo[1], cid="<logo>")
 
     saida = Path(a.saida)
     saida.mkdir(parents=True, exist_ok=True)
@@ -169,7 +194,7 @@ def main(argv=None) -> int:
     (saida / f"{base}.eml").write_bytes(bytes(msg))
     mapa = "\n".join(f"  {x['tipo']} {x['amostra']} ({x['instrumento']}) -> {x['nup'] or 'SEM NUP'}" for x in amostras)
     (saida / f"{base}.txt").write_text(
-        f"De: {msg['From']}\nPara: {msg['To']}\nCc: {msg.get('Cc', '')}\nAssunto: {assunto}\n\n{corpo}\n"
+        f"De: {msg['From']}\nPara: {msg['To']}\nCc: {msg.get('Cc', '')}\nAssunto: {assunto}\n\n{texto}\n"
         f"---\nAmostras -> NUP:\n{mapa}\n", encoding="utf-8")
     print(f"Gerado: {saida / (base + '.eml')}")
     print(f"{len(amostras)} amostras, {len(nups)} NUPs distintos." + (f" Sem NUP: {', '.join(sem_nup)}" if sem_nup else ""))

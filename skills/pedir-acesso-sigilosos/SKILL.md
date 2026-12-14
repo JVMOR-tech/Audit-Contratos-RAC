@@ -9,7 +9,7 @@ description: Gera o rascunho de email pedindo acesso, via SIGAD Suporte, aos pro
 **Etapa do processo:** 4 (preparação) — ver [mapa do processo](../../docs/01-mapa-do-processo.md)  
 **Riscos:** todos  
 **Execução:** Python (montagem determinística do texto); um prompt de IA conduz as perguntas — ver [`prompt.md`](prompt.md).  
-**Versão:** 0.2
+**Versão:** 0.3
 
 ## Objetivo
 O pedido de acesso a processos sigilosos é uma **etapa do processo de auditoria** (etapa 4.1 do
@@ -38,7 +38,9 @@ digitação manual de NUPs.
 - NUPs listados uma única vez, na ordem das amostras (várias NS podem estar no mesmo processo de pagamento).
 - Para NS, o NUP é o do processo do lançamento no SIAFI (processo de pagamento); para CT, o da contratação.
 - Natureza padrão: "GRAU DE SIGILO PESSOAL - DADOS DE SAÚDE" (convênios/credenciamentos do SIS).
-- O email **não é enviado** pela skill: o auditor revisa e envia.
+- **Assinatura por auditor:** em `config.local.json`, cada auditor pode ter `email`, `assinatura` (lista de
+  linhas, aceita `<b>`) e `logo` (imagem embutida no email). Sem assinatura configurada, usa nome + COAUDCON + email.
+- O email é gerado em **HTML** (com versão em texto) e **não é enviado** pela skill: o auditor revisa e envia.
 
 ## Como executar
 ```bash

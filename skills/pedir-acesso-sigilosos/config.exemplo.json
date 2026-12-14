@@ -7,7 +7,17 @@
   ],
   "natureza_sigilo": "GRAU DE SIGILO PESSOAL - DADOS DE SAÚDE",
   "auditores": {
-    "Fulano": "fulano@exemplo.leg.br"
+    "Fulano": {
+      "email": "fulano@exemplo.leg.br",
+      "assinatura": [
+        "<b>Fulano de Tal</b>",
+        "Cargo",
+        "Senado Federal l AUDIT l COAUDCON",
+        "Contato: fulano@exemplo.leg.br"
+      ],
+      "logo": "caminho/para/logo.png"
+    },
+    "Beltrano": "beltrano@exemplo.leg.br"
   },
   "acesso_adicional": [
     {
