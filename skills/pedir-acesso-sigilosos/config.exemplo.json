@@ -1,7 +1,7 @@
 {
   "assunto": "Pedido de acesso a documentos sigilosos para auditoria RAC {ano}",
   "destinatario_nome": "<NOME>",
-  "destinatario_email": "<email do intermediador junto ao SIGAD Suporte>",
+  "destinatario_email": "<email do Gabinete da Auditoria>",
   "copia": [
     "<email do coordenador>"
   ],
@@ -11,7 +11,7 @@
   },
   "acesso_adicional": [
     {
-      "nome": "<Nome do coordenador>",
+      "nome": "<Nome do coordenador e/ou chefe imediato>",
       "matricula": "<matrícula>"
     }
   ]
