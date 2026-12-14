@@ -9,7 +9,7 @@ description: Gera o rascunho de email pedindo acesso, via SIGAD Suporte, aos pro
 **Etapa do processo:** 4 (preparação) — ver [mapa do processo](../../docs/01-mapa-do-processo.md)  
 **Riscos:** todos  
 **Execução:** Python (montagem determinística do texto); um prompt de IA conduz as perguntas — ver [`prompt.md`](prompt.md).  
-**Versão:** 0.1
+**Versão:** 0.2
 
 ## Objetivo
 Montar, sem digitação manual de NUPs, o email ao intermediador do SIGAD Suporte pedindo acesso
@@ -29,6 +29,8 @@ temporário aos processos sigilosos das amostras do auditor.
 - `.txt` com o mesmo texto e a correspondência amostra → NUP.
 
 ## Regras
+- **Quem recebe acesso:** o auditor executor **e sempre o coordenador** (nome e matrícula em
+  `acesso_adicional` no `config.local.json`).
 - **Prazo do acesso:** até 31/12 do exercício seguinte ao auditado (ex.: exercício 2026 → 31/12/2027).
 - NUPs listados uma única vez, na ordem das amostras (várias NS podem estar no mesmo processo de pagamento).
 - Para NS, o NUP é o do processo do lançamento no SIAFI (processo de pagamento); para CT, o da contratação.

@@ -81,9 +81,17 @@ def montar_texto(cfg: dict, a: argparse.Namespace, nups: list[str], tem_ns: bool
     prazo = a.acesso_ate or f"31/12/{int(a.ano) + 1}"
     unidade = "Notas de Sistema" if tem_ns else "contratos"
     assunto = cfg["assunto"].format(ano=a.ano)
+    pessoas = [(a.nome_completo, a.matricula)] + [
+        (p["nome"], p["matricula"]) for p in cfg.get("acesso_adicional", [])
+        if norm(p["nome"]) != norm(a.nome_completo)]
+    lista = [f"{n}, matrícula {m}" for n, m in pessoas]
+    if len(lista) == 1:
+        servidores = f"ao servidor {lista[0]}"
+    else:
+        servidores = "aos servidores " + "; ".join(lista[:-1]) + f"; e {lista[-1]}"
     corpo = f"""Prezado {cfg['destinatario_nome']},
 
-Solicito a intermediação junto ao SIGAD Suporte visando a concessão de acesso ao conteúdo dos NUPs citados abaixo, classificados com sigilo, ao servidor {a.nome_completo}, matrícula {a.matricula}.
+Solicito a intermediação junto ao SIGAD Suporte visando a concessão de acesso ao conteúdo dos NUPs citados abaixo, classificados com sigilo, {servidores}.
 
 O acesso deve ser concedido apenas até {prazo}, sem necessidade de tramitação dos documentos à AUDIT.
 
