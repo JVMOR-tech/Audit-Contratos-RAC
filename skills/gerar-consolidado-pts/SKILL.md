@@ -9,7 +9,7 @@ description: Gera o consolidado de papéis de trabalho individuais (Word) de um 
 **Etapa do processo:** 7 (PT individual) e 8 (entrega) — ver [mapa do processo](../../docs/01-mapa-do-processo.md)  
 **Riscos:** todos (R1–R5 por contrato, R6–R8 por nota de sistema)  
 **Execução:** Python (regras fixas de leitura e montagem de documento; custo zero por execução). Um prompt de IA conduz a conversa e roda o script — ver [`prompt.md`](prompt.md).  
-**Versão:** 0.1
+**Versão:** 0.2
 
 ## Objetivo
 Evitar montar à mão um PT por amostra. A skill lê a E450, filtra as amostras do
@@ -50,10 +50,16 @@ Campos não preenchidos aparecem como **[A PREENCHER]**, destacados em amarelo.
 
 ## Critérios e regras
 - Convenções de preenchimento: [`base/convencoes-e450.md`](../../base/convencoes-e450.md).
-- **Fundamentação legal (camada 1, pela data do instrumento):** ano ≤ 2020 → Lei 8.666/1993;
-  ano ≥ 2024 → Lei 14.133/2021; 2021–2023 → "conferir" (período em que as duas leis conviviam).
-  Sem número → "14.133/2021 (presumida – conferir)". Camadas futuras: dados abertos e Portal da
-  Transparência do Senado.
+- **Objeto, fundamentação legal e processo principal (camada 2):** consultados na
+  [API de Dados Abertos Administrativos do Senado](https://adm.senado.gov.br/adm-dadosabertos/swagger-ui/index.html)
+  (`/contratacoes/contratos`, campos `objeto`, `fundamentacao_legal`, `processo_principal`), pelo número
+  do instrumento da E450 (ex.: "TCR 46/2020" → número `20200046`, subespécie `TCR`). Código em
+  [`senado_api.py`](senado_api.py). Se a E450 usar outra subespécie (ex.: "CONTRATO" para um TCR), aceita o
+  único CT/TCR com o mesmo número e registra pendência para conferir.
+- **Fundamentação legal (camada 1, fallback pela data):** se a API não achar o contrato ou não tiver o campo:
+  ano ≤ 2020 → Lei 8.666/1993; ano ≥ 2024 → Lei 14.133/2021; 2021–2023 → "conferir".
+  Sem número → "14.133/2021 (presumida – conferir)".
+- Processo principal de amostras CT: o da E450 prevalece; divergência com a API vira pendência.
 - **Pendências** registradas: objeto resumido; processo principal (amostras NS); fundamentação a conferir;
   teste `NA` sem justificativa; teste `X` sem ocorrência; risco sem resultado do substantivo.
 
@@ -61,7 +67,7 @@ Campos não preenchidos aparecem como **[A PREENCHER]**, destacados em amarelo.
 ```bash
 pip install -r requirements.txt
 python script.py --e450 "caminho/E450.xlsm" --auditor "João Vitor" --modo previo --ano 2026 \
-  --nome-completo "Nome Completo" --saida "pasta/de/saida"
+  --nome-completo "Nome Completo" --saida "pasta/de/saida"   # acrescente --sem-api para não consultar a API
 ```
 Teste sem dados reais:
 ```bash
@@ -74,7 +80,8 @@ Se a E450 mudar (linhas, abas, nomes de colunas), ajuste só o bloco **Configura
 `script.py` (`LINHA_CABECALHO`, `GRUPOS`, prefixos `COL_*`).
 
 ## Limitações e cuidados
-- Não preenche objeto resumido nem processo principal das NS (ainda sem fonte automatizada).
+- O objeto vem completo da API (não resumido). Contratos ausentes da API ficam com [A PREENCHER].
+- Precisa de acesso à internet (`adm.senado.gov.br`); sem rede, use `--sem-api`.
 - A planilha precisa ter sido salva no Excel para ter os valores calculados; se não tiver, o script
   resolve referências simples do tipo `=Risco1!C19`.
 - Títulos de achados são lidos da coluna de observações: escreva cada um em uma linha começando com

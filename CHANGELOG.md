@@ -6,3 +6,6 @@
 
 ## 0.2 – 2026-12-14
 - Skill `gerar-consolidado-pts` v0.1.
+
+## 0.3 – 2026-12-14
+- `gerar-consolidado-pts` v0.2: integração com a API de dados abertos do Senado.

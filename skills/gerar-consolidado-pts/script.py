@@ -34,6 +34,9 @@ from docx.enum.text import WD_BREAK, WD_COLOR_INDEX
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import senado_api  # noqa: E402
+
 AQUI = Path(__file__).resolve().parent
 MODELO_PADRAO = AQUI / "modelo" / "modelo-pt-individual.docx"
 A_PREENCHER = "[A PREENCHER]"
@@ -407,14 +410,40 @@ def montar(args) -> int:
             ident = f"{instrumento} / {d.get('ns', '')}".strip(" /")
             valor = moeda(d.get("valor_ns"))
             rotulo_valor = "Valor de lançamento linha no SIAFI"
-            proc_principal = A_PREENCHER
+            proc_principal = ""
             proc_pag = d.get("nup", "") or A_PREENCHER
+
+        # Camada 2: API de dados abertos do Senado (objeto, fundamentação, processo principal)
+        api = None
+        if not args.sem_api:
+            try:
+                api = senado_api.consultar_contrato(instrumento)
+            except Exception as e:  # rede indisponível, API fora do ar etc.
+                print(f"Aviso: consulta à API falhou para {instrumento}: {e}", file=sys.stderr)
+        objeto = (api or {}).get("objeto") or ""
+        if api and api.get("aproximado"):
+            pend.append(f"{rot}: E450 indica {instrumento}, mas a API só tem {api['numero_formatado']} "
+                        "com esse número – conferir se é o mesmo instrumento.")
+        if api and api.get("processo_principal"):
+            if not proc_principal:
+                proc_principal = api["processo_principal"]
+            elif re.sub(r"\D", "", proc_principal)[:15] != re.sub(r"\D", "", api["processo_principal"])[:15]:
+                pend.append(f"{rot}: processo principal diverge entre E450 ({proc_principal}) e API "
+                            f"({api['processo_principal']}).")
+        if not proc_principal:
             pend.append(f"{rot}: informar o processo principal da contratação ({instrumento}).")
 
-        fund, conferir = fundamentacao_por_data(instrumento)
+        if api and api.get("fundamentacao_legal") and len(api["fundamentacao_legal"]) > 3:
+            fund, conferir = api["fundamentacao_legal"], False
+        else:
+            # Camada 1: dedução pela data do instrumento
+            fund, conferir = fundamentacao_por_data(instrumento)
         if conferir:
             pend.append(f"{rot}: conferir fundamentação legal de {instrumento or 'instrumento sem número'} → {fund}.")
-        pend.append(f"{rot}: preencher objeto resumido ({instrumento}).")
+        if not objeto:
+            pend.append(f"{rot}: preencher objeto resumido ({instrumento}).")
+        if not args.sem_api and not api:
+            pend.append(f"{rot}: contrato {instrumento or '(sem número)'} não localizado na API de dados abertos.")
 
         # processos acessórios: NUPs citados nos testes (modo final)
         acessorios = []
@@ -428,7 +457,7 @@ def montar(args) -> int:
             "NOME_ACAO": f"Auditoria Financeira Integrada com Conformidade – {args.ano}",
             "Amostra": str(am.numero),
             "Contrato/Nota de Sistema": ident or A_PREENCHER,
-            "Objeto Resumido": A_PREENCHER,
+            "Objeto Resumido": objeto or A_PREENCHER,
             "Valor Global da Contratação": valor or A_PREENCHER,
             "Fundamentação Legal": fund,
             "Processo principal analisado": proc_principal or A_PREENCHER,
@@ -540,6 +569,8 @@ def main(argv=None) -> int:
     ap.add_argument("--nome-completo", help="Nome para 'Elaborado por' (padrão: nome da planilha)")
     ap.add_argument("--modelo", default=str(MODELO_PADRAO), help="Modelo Word do PT")
     ap.add_argument("--saida", default=".", help="Pasta de saída")
+    ap.add_argument("--sem-api", action="store_true",
+                    help="Não consultar a API de dados abertos do Senado (só regra pela data)")
     return montar(ap.parse_args(argv))
 
 
