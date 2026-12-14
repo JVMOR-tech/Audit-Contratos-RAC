@@ -14,6 +14,7 @@ um script Python. Qualquer pessoa ou modelo de IA consegue ler e executar.
 |---|---|
 | [`docs/`](docs/) | Visão geral, mapa do processo, metodologia, padrão de skill, regras de dados, fontes de dados e registro de decisões |
 | [`base/`](base/) | Conhecimento comum a todas as skills: riscos e testes, convenções da planilha E450, modelos de PT, IPDCP |
+| [`docs/processos/`](docs/processos/) | Mapeamento dos ritos por tipo de contratação (ex.: credenciamentos de saúde) |
 | [`skills/`](skills/) | Uma pasta por tarefa automatizada. [`skills/README.md`](skills/README.md) traz o catálogo e o status de cada uma |
 
 Comece por [`docs/00-visao-geral.md`](docs/00-visao-geral.md) e
@@ -26,3 +27,4 @@ Comece por [`docs/00-visao-geral.md`](docs/00-visao-geral.md) e
 3. **Agnóstico de IA.** Nada de recurso exclusivo de um fornecedor; o Markdown é a fonte da verdade.
 4. **Sem dados sensíveis no repositório.** Ver [`docs/04-dados-sensiveis.md`](docs/04-dados-sensiveis.md).
 5. **Toda decisão relevante é registrada** em [`docs/decisoes/`](docs/decisoes/).
+- Pendências: [`docs/pendencias.md`](docs/pendencias.md)
