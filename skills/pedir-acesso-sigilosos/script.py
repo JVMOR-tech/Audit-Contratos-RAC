@@ -106,7 +106,7 @@ Processos/Documentos sigilosos (pedido de acesso integral):
 
 Informo que a natureza dos sigilos é: {cfg['natureza_sigilo']}.
 
-Atenciosamente,
+{cfg.get('fecho', 'Respeitosamente,')}
 """
     return assunto, corpo
 
