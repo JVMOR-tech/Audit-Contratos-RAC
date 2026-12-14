@@ -19,7 +19,7 @@ da COAUDCON, mais uma lista de pendências.
 ## Entradas
 | Entrada | Fonte | Como obter |
 |---|---|---|
-| Nome do auditor | usuário | perguntar; aceita nome parcial ("joao" encontra "Fulano") |
+| Nome do auditor | usuário | perguntar; aceita nome parcial ("ful" encontra "Fulano de Tal") |
 | Planilha E450.1.A (.xlsm/.xlsx) | distribuição do coordenador | arquivo local (não versionar) |
 | Modo: `previo` ou `final` | usuário | prévio = antes da análise; final = após preencher a E450 |
 | Exercício (ano) | usuário | padrão: ano corrente |
