@@ -1,0 +1,10 @@
+{
+  "assunto": "Pedido de acesso a documentos sigilosos para auditoria RAC {ano}",
+  "destinatario_nome": "<NOME>",
+  "destinatario_email": "<email do intermediador junto ao SIGAD Suporte>",
+  "copia": ["<email do coordenador>"],
+  "natureza_sigilo": "GRAU DE SIGILO PESSOAL - DADOS DE SAÚDE",
+  "auditores": {
+    "Fulano": "fulano@exemplo.leg.br"
+  }
+}

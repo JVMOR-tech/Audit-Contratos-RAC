@@ -1,0 +1,51 @@
+---
+name: pedir-acesso-sigilosos
+description: Gera o rascunho de email pedindo acesso, via SIGAD Suporte, aos processos sigilosos das amostras de um auditor na E450.1.A.
+---
+
+# Pedir acesso a processos sigilosos
+
+**Status:** em teste  
+**Etapa do processo:** 4 (preparação) — ver [mapa do processo](../../docs/01-mapa-do-processo.md)  
+**Riscos:** todos  
+**Execução:** Python (montagem determinística do texto); um prompt de IA conduz as perguntas — ver [`prompt.md`](prompt.md).  
+**Versão:** 0.1
+
+## Objetivo
+Montar, sem digitação manual de NUPs, o email ao intermediador do SIGAD Suporte pedindo acesso
+temporário aos processos sigilosos das amostras do auditor.
+
+## Entradas
+| Entrada | Fonte | Como obter |
+|---|---|---|
+| Auditor, nome completo, matrícula | auditor | perguntar |
+| Email de envio | `config.local.json` (padrão) | **sempre pedir confirmação ao auditor** |
+| Exercício auditado e etapa | usuário | perguntar (etapa padrão: segunda) |
+| Planilha E450.1.A | arquivo local | coluna NUP das abas `Risco1` (CT) e `Risco6` (NS) |
+| Destinatário, cópia, natureza do sigilo | `config.local.json` | ver `config.exemplo.json` |
+
+## Saídas
+- `.eml` com cabeçalho `X-Unsent: 1` (abre no Outlook como rascunho para revisar e enviar);
+- `.txt` com o mesmo texto e a correspondência amostra → NUP.
+
+## Regras
+- **Prazo do acesso:** até 31/12 do exercício seguinte ao auditado (ex.: exercício 2026 → 31/12/2027).
+- NUPs listados uma única vez, na ordem das amostras (várias NS podem estar no mesmo processo de pagamento).
+- Para NS, o NUP é o do processo do lançamento no SIAFI (processo de pagamento); para CT, o da contratação.
+- Natureza padrão: "GRAU DE SIGILO PESSOAL - DADOS DE SAÚDE" (convênios/credenciamentos do SIS).
+- O email **não é enviado** pela skill: o auditor revisa e envia.
+
+## Como executar
+```bash
+pip install openpyxl
+cp config.exemplo.json config.local.json   # preencher endereços reais (arquivo não versionado)
+python script.py --e450 "E450.xlsm" --auditor "Fulano" --ano 2026 \
+  --nome-completo "Fulano de Tal" --matricula 000000 --email-envio fulano@exemplo.leg.br --saida saida/
+```
+Opções: `--acesso-ate DD/MM/AAAA`, `--etapa primeira`, `--amostras 35,36,49`.
+
+## Limitações e cuidados
+- Pede acesso ao **processo inteiro**. Em 2025 o pedido listava NUPs de documentos (PEG/NF, `00100.*`),
+  que não constam da E450; se o SIGAD exigir documento a documento, levantar esses NUPs manualmente.
+- Endereços e matrícula ficam fora do repositório (`config.local.json` e argumentos).
+- Não abre nem lê o conteúdo dos processos.

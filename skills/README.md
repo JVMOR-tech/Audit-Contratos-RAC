@@ -9,7 +9,7 @@ Backlog inicial, montado a partir do processo atual. Ordem e escopo a validar.
 | `gerar-cabecalho-pt-individual` – cria o PT de cada amostra a partir das linhas da E450 | 7 | todos | Python | planejada |
 | `classificar-achado-ipdcp` – sugere o código IPDCP de uma ocorrência | 6–7 | todos | prompt | planejada |
 | `redigir-achado` – estrutura condição, critério, causa, consequência e encaminhamento | 7 | todos | prompt | planejada |
-| `listar-pedidos-sigilosos` – monta a planilha de pedido de acesso a documentos sigilosos | 4 | todos | Python | planejada |
+| [`pedir-acesso-sigilosos`](pedir-acesso-sigilosos/) – gera o rascunho de email pedindo acesso aos processos sigilosos das amostras | 4 | todos | Python + prompt | **em teste (v0.1)** |
 | `identificar-aditivos-r8` – lista aditivos/apostilamentos do exercício para o contrato da NS | 4 | R8 | Python (GESCON) | planejada |
 | `calcular-taxa-desvio` – conta desvios e calcula limite superior (binomial) por atributo | 9 | todos | Python | planejada |
 

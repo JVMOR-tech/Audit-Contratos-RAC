@@ -9,3 +9,6 @@
 
 ## 0.3 – 2026-12-14
 - `gerar-consolidado-pts` v0.2: integração com a API de dados abertos do Senado.
+
+## 0.4 – 2026-12-14
+- Skill `pedir-acesso-sigilosos` v0.1. Endereços ficam em `config.local.json` (não versionado).

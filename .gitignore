@@ -15,3 +15,7 @@ dados/
 __pycache__/
 *.pyc
 .venv/
+
+# Endereços e dados locais das skills (não versionar)
+config.local.json
+*.eml
