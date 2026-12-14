@@ -1,0 +1,16 @@
+# Proteção contra dados sensíveis/reais: não versionar planilhas e documentos de trabalho
+dados/
+*.xlsx
+*.xlsm
+*.xls
+*.docx
+*.doc
+*.pdf
+*.msg
+*.csv
+!base/**/*.csv
+!skills/**/exemplos/*.csv
+# Python
+__pycache__/
+*.pyc
+.venv/
