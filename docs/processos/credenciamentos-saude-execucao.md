@@ -21,6 +21,26 @@
 4. Autorização de pagamento / liquidação e registro no SIAFI (NS).
 5. Alterações do credenciamento (inclusão de procedimentos, reajustes) por **apostilamento** – objeto do R8.
 
+## Composição do processo de pagamento (observada em 17/12/2026)
+Um processo de pagamento do SIS (`00200.*`, classificação SF.65.04.03, acesso "PESSOAL - DADOS DE SAÚDE")
+reúne, por anexação, nesta ordem:
+
+| # | Documento | Origem | Conteúdo relevante |
+|---|---|---|---|
+| 1 | Ofício de autorização de empenho e pagamento (com anexo) | SEPASI | Anexo "Pagamento a prestadores": **NF → IDENTIFICADOR PAGAMENTO (NUP da NF)**, valores, glosa |
+| 2 | Relatório de pagamento (atesto) | SEPASI | Por prestador: NF, PEG, valor informado/glosado, identificador |
+| 3 | Relatório BENNER (atestes) | SEPASI | Por prestador: PEG, NF, valor, servidor que liberou |
+| 4 | Certidões | SEPASI | SICAF e regularidade; anexo "Vínculo com Serviço Público" tem **CPF de agentes públicos** |
+| 5 | Nota de empenho | SAFIN | Lista de NE por prestador/TCR |
+| 6 | Documentos hábeis (SIAFI) | SAFIN | NP por favorecido, TCR, NF, empenho |
+| 7 | Despacho de conformidade de registros de gestão | SEACONF | Checklist (R6 TC2) |
+| 8 | Comprovantes de pagamento (TED) | SEPASI | **Dados bancários** |
+
+- O **NUP da nota fiscal** (`00100.*`) é o "IDENTIFICADOR PAGAMENTO": um RELATÓRIO da SEPASI com a NF como
+  anexo 001. Ver a skill [`localizar-nup-notas-fiscais`](../../skills/localizar-nup-notas-fiscais/).
+- Na amostra observada, nenhum dos 8 documentos trazia dados de saúde de beneficiários, embora o processo
+  inteiro esteja classificado como "dados de saúde" (reforça o achado de sigilo excessivo).
+
 ## Particularidades que afetam os testes
 | Tema | Efeito na auditoria |
 |---|---|
@@ -32,7 +52,7 @@
 | Publicação no Portal da Transparência | Achados em 2025 sobre não disponibilização de contratos e pagamentos. |
 
 ## Perguntas em aberto
-- Quais documentos compõem o processo de pagamento típico e em que ordem? **(a confirmar)**
+- A composição acima vale para todos os processos de pagamento do SIS? **(a confirmar em outras amostras)**
 - Onde estão o ateste do fiscal (R6 TC1) e a conformidade da CONTAB/SAFIN (R6 TC2) nesse rito?
 - R7 TC1 (garantia) e TC5 (DGBM) costumam ser NA para credenciamentos? Com qual justificativa padrão?
 - R8: como localizar os apostilamentos do exercício (GESCON / API de aditivos)?

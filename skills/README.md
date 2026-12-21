@@ -10,6 +10,7 @@ Backlog inicial, montado a partir do processo atual. Ordem e escopo a validar.
 | `classificar-achado-ipdcp` – sugere o código IPDCP de uma ocorrência | 6–7 | todos | prompt | planejada |
 | `redigir-achado` – estrutura condição, critério, causa, consequência e encaminhamento | 7 | todos | prompt | planejada |
 | [`pedir-acesso-sigilosos`](pedir-acesso-sigilosos/) – gera o rascunho de email pedindo acesso aos processos sigilosos das amostras | 4 | todos | Python + prompt | **em teste (v0.1)** |
+| [`localizar-nup-notas-fiscais`](localizar-nup-notas-fiscais/) – acha o NUP SIGAD da nota fiscal de cada NS a partir do processo de pagamento | 4 | R6–R8 | navegador + Python | **em teste (v0.1)** |
 | `identificar-aditivos-r8` – lista aditivos/apostilamentos do exercício para o contrato da NS | 4 | R8 | Python (GESCON) | planejada |
 | `calcular-taxa-desvio` – conta desvios e calcula limite superior (binomial) por atributo | 9 | todos | Python | planejada |
 

@@ -12,3 +12,7 @@
 
 ## 0.4 – 2026-12-14
 - Skill `pedir-acesso-sigilosos` v0.1. Endereços ficam em `config.local.json` (não versionado).
+
+## 0.5 – 2026-12-21
+- Skill `localizar-nup-notas-fiscais` v0.1.
+- Mapeamento: composição do processo de pagamento do SIS e onde está o NUP da nota fiscal.
