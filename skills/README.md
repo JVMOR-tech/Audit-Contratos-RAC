@@ -11,6 +11,7 @@ Backlog inicial, montado a partir do processo atual. Ordem e escopo a validar.
 | `redigir-achado` – estrutura condição, critério, causa, consequência e encaminhamento | 7 | todos | prompt | planejada |
 | [`pedir-acesso-sigilosos`](pedir-acesso-sigilosos/) – gera o rascunho de email pedindo acesso aos processos sigilosos das amostras | 4 | todos | Python + prompt | **em teste (v0.1)** |
 | `identificar-aditivos-r8` – lista aditivos/apostilamentos do exercício para o contrato da NS | 4 | R8 | Python (GESCON) | planejada |
+| [`preencher-testes-r6-r8`](preencher-testes-r6-r8/) – propõe o NUP, X ou NA dos testes de controle R6 a R8 em credenciamentos de saúde | 5–6 | R6–R8 | prompt | **em teste (v0.1)** |
 | `calcular-taxa-desvio` – conta desvios e calcula limite superior (binomial) por atributo | 9 | todos | Python | planejada |
 
 Para criar uma skill nova, copie [`_modelo/`](_modelo/) e siga o
