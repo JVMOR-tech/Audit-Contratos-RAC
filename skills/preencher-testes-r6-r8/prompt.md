@@ -17,7 +17,8 @@ Para cada amostra:
 
 Regras de resposta:
 - Entregue uma tabela por risco e uma tabela de evidências (documento, NUP, página, data).
-- Escreva `NÃO LOCALIZADO` quando não encontrar um documento. Não conclua `X` nem `NA` por conta própria.
+- Escreva `NÃO LOCALIZADO` quando não encontrar um documento. Só conclua `X` ou `NA` quando
+  uma regra de `SKILL.md` mandar.
 - Não preencha o procedimento substantivo.
 - Não copie nomes de beneficiários, CPF, dados bancários nem dados de saúde.
 - Termine com a lista de pontos que o auditor precisa decidir.

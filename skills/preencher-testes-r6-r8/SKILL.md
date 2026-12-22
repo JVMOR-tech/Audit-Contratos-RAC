@@ -9,7 +9,7 @@ description: Propõe o preenchimento dos testes de controle dos Riscos 6 a 8 da 
 **Etapa do processo:** 5–6  
 **Riscos:** R6, R7 e R8  
 **Execução:** prompt de IA com navegação assistida – os documentos estão no SIGAD, que não tem API  
-**Responsável:** João Vítor  ·  **Versão:** 0.1
+**Responsável:** João Vítor  ·  **Versão:** 0.2
 
 ## Objetivo
 Preencher as colunas de teste de controle das abas Risco6, Risco7 e Risco8 em uma **proposta à parte**,
@@ -53,7 +53,7 @@ Códigos de preenchimento: [`base/convencoes-e450.md`](../../base/convencoes-e45
 | R7 TC5 | `NA` | observado, **a confirmar** |
 | R8, sem aditivo no exercício | `NA` em TC1–TC5 e a observação "Sem aditivos de <ano> registrados no GESCON. Consulta em <data>" | observado |
 | R8 TC1 | NUP do ofício com o atesto da COPLAC/SADCON ou da análise da SADCON | proposta |
-| R8 TC2 e TC3 | NUP da conferência da SAFIN e da manifestação da ADVOSF | proposta |
+| R8 TC2 e TC3 | NUP da conferência da SAFIN e da manifestação da ADVOSF. Não localizados no processo do TCR: `X`, com a justificativa na observação | decisão do auditor |
 | R8 TC4 | `NA` se o apostilamento não prorrogar a vigência | proposta, **a confirmar** |
 | R8 TC5 | NUP da **ata do Conselho de Supervisão do SIS** que deliberou | decisão do auditor |
 
@@ -63,12 +63,14 @@ Regras complementares:
 - **Título não prova conteúdo.** Um documento juntado como "ATESTO" pode ser outra coisa. Abrir e conferir.
 - **Item sem marcação na lista de verificação** significa "não se aplica", segundo a legenda do despacho.
   Marcação `NÃO`, lista ausente ou lista incompleta vai para decisão do auditor.
-- **Documento não encontrado no R8:** escrever `NÃO LOCALIZADO`. Não converter em `X` nem em `NA` sem o auditor.
+- **Documento não encontrado em outro teste do R8:** escrever `NÃO LOCALIZADO`. Não converter em `X` nem em `NA` sem o auditor.
 - **Mais de um apostilamento no exercício:** um NUP por linha na célula, com o número do apostilamento.
 - **Reajuste até 100% do IPCA:** a ata pode ser uma autorização prévia e geral. Registrar o NUP dela e avisar
   que não há deliberação específica.
 - **Apostilamento que corrige outro:** conferir se teve aprovação própria.
 - **Vigência:** comparar o fim da vigência no GESCON com a data da nota, e não só com a do pagamento.
+- **Ofício que diz que a minuta foi aprovada pela ADVOSF** não substitui a manifestação: o TC3 continua `X`.
+  Citar o ofício no papel de trabalho.
 
 ### Como localizar a ata do Conselho no SIGAD
 Pesquisa avançada com espécie "Ata", intervalo de datas da reunião e campo livre "conselho SIS". Parte das atas
