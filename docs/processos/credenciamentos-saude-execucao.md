@@ -45,6 +45,5 @@
 TCRs antigos só aparecem na API com o filtro de situação `ENCERRADO`, mesmo com pagamentos no exercício.
 
 ## Perguntas em aberto
-- R7 TC5 (DGBM): `NA` vale para todo credenciamento? Com qual justificativa padrão?
-- R8 TC2 e TC3: existe conferência da SAFIN e parecer da ADVOSF por apostilamento, ou só a aprovação da minuta padrão?
-- R8 TC4: apostilamento sem prorrogação é sempre `NA`?
+- Existe conferência da SAFIN e manifestação da ADVOSF por apostilamento, ou só a aprovação da minuta padrão?
+- O SIS registra em algum documento a justificativa do preço dos procedimentos incluídos por apostilamento?

@@ -10,4 +10,4 @@ Todos os números são inventados.
 | Amostra | R8 TC1 | R8 TC2 | R8 TC3 | R8 TC4 | R8 TC5 | Observação |
 |---|---|---|---|---|---|---|
 | 901 | NA | NA | NA | NA | NA | Sem aditivos de 2099 registrados no GESCON. Consulta em 01/12/2099. |
-| 902 | 00100.900004/2099-00 | X | X | NA | 00100.900005/2099-00 | Ap. 01, de 01/06/2099 (extensão), deliberado na 999ª Reunião do Conselho do SIS. TC2 e TC3: não localizadas a conferência da SAFIN nem a manifestação da ADVOSF. |
+| 902 | 00100.900004/2099-00 | X | X | NÃO LOCALIZADO | 00100.900005/2099-00 | Ap. 01, de 01/06/2099 (inclusão de procedimento), deliberado na 999ª Reunião do Conselho do SIS. TC2 e TC3: não localizadas a conferência da SAFIN nem a manifestação da ADVOSF. TC4: não localizada a justificativa do preço do procedimento incluído. |
