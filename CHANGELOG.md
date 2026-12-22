@@ -12,3 +12,6 @@
 
 ## 0.4 – 2026-12-14
 - Skill `pedir-acesso-sigilosos` v0.1. Endereços ficam em `config.local.json` (não versionado).
+
+## 0.5 – 2026-12-21
+- Skill `preencher-testes-r6-r8` v0.1 e mapa das evidências de R6 a R8 em credenciamentos.

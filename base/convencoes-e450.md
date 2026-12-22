@@ -12,3 +12,6 @@
   penalidade, aditivo etc.).
 - A linha 81 de cada aba conta os `x` por coluna (taxa de desvio).
 - A planilha tem a função VBA `BinomSampleVal(risco, n, k)` para o limite superior de desvio.
+- Nas propostas de preenchimento, `NÃO LOCALIZADO` indica documento procurado e não encontrado. Não é código da
+  E450: o auditor decide entre `X`, `NA` ou nova busca antes de copiar para a planilha.
+- Regras por teste para credenciamentos de saúde (R6–R8): skill [`preencher-testes-r6-r8`](../skills/preencher-testes-r6-r8/).
